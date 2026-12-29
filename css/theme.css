@@ -1,0 +1,19 @@
+@font-face{font-family:"Title";src:url(../assets/title.woff2) format("woff2");font-display:block}
+.btn,h2,h1.logo,#scr-title .t-tag,.yell{font-family:Title,system-ui,sans-serif!important;font-weight:400}
+.btn{background:#e8452c;box-shadow:0 calc(var(--u)*1) 0 #8a2212;font-size:calc(var(--u)*5)}
+#scr-title{background:radial-gradient(circle at 50% 44%,rgba(255,240,190,.9) 0,rgba(255,240,190,0) 46%),repeating-conic-gradient(from 0deg at 50% 46%,#ffc62e 0 9deg,#ffb114 9deg 18deg);justify-content:center;gap:calc(var(--u)*2.4)}
+#scr-title h1.logo{display:flex;flex-direction:column;align-items:center;font-size:calc(var(--u)*17);letter-spacing:0;line-height:.92;background:none;-webkit-text-fill-color:#fff;color:#fff;-webkit-text-stroke:.17em #3b2415;paint-order:stroke fill;filter:none}
+#scr-title h1.logo span:first-child{font-size:1.75em;-webkit-text-fill-color:#ff4a2c;transform:rotate(-7deg) translateX(-.35em);margin-bottom:-.12em}
+#scr-title h1.logo span:nth-child(2){transform:translateX(-.5em)}#scr-title h1.logo span:nth-child(3){transform:translateX(.55em)}
+.stagebox{position:relative;width:min(82vw,42dvh,calc(var(--u)*84));line-height:0}
+.donkey{width:100%;height:auto;display:block;border-bottom:calc(var(--u)*1.2) solid #3b2415}
+.donkey .ears{transform-origin:168px 100px;animation:ears .7s ease-in-out infinite alternate}@keyframes ears{to{transform:rotate(5deg)}}
+.yell{position:absolute;line-height:1;color:#e8452c;-webkit-text-stroke:.16em #fff;paint-order:stroke fill;font-size:calc(var(--u)*7);animation:yell .7s ease-in-out infinite alternate}
+.y1{left:0;top:24%;transform:rotate(-14deg)}.y2{right:-5%;top:36%;transform:rotate(12deg);font-size:calc(var(--u)*5.6);animation-delay:-.35s}@keyframes yell{to{letter-spacing:.08em}}
+#scr-title .t-tag{color:#3b2415;opacity:1;font-size:calc(var(--u)*5.4);text-shadow:none}
+#scr-title .sub{color:#3b2415;text-shadow:none}#scr-title .t-key{display:none}
+#scr-title .btn.sec{background:#fff;color:#3b2415;border:calc(var(--u)*.6) solid #3b2415}
+#scr-title #btn-quick{background:#e8452c;color:#fff;box-shadow:0 calc(var(--u)*1) 0 #8a2212}#scr-title #btn-quick::before{color:#e8452c}.donkey{overflow:visible}#scr-title [class*=chip],#scr-title [class*=chip] *{color:#3b2415;opacity:1}
+#scr-title .btn:not(.sec){font-size:calc(var(--u)*6.4)}
+.screen:not(.clear):not(#scr-title) .panel{background:rgba(74,38,16,.86)}
+@media (orientation:landscape){#scr-title{display:none}#scr-title.on{display:grid!important;--u:clamp(3px,min(.52vw,.9dvh),5.5px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto;align-content:safe center;overflow-y:auto;justify-items:center;column-gap:4vw}#scr-title>*{grid-column:2}#scr-title .stagebox{grid-column:1;grid-row:1/8;width:min(46vw,88dvh)}#scr-title h1.logo{font-size:min(6.4vw,13dvh)}}
