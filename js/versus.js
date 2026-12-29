@@ -21,3 +21,4 @@ Versus.setup({
   onExit: () => { resetRun(); go('title'); }
 });
 Versus.button('btn sec', '⚔️ 음치 합창 대전', $('#btn-quick'));
+Versus.rotateTitle($('#scr-title'));

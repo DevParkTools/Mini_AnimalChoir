@@ -111,6 +111,7 @@ function renderSettings() {
       });
     }
   }
+  Versus.rotateButton('btn sm sec', setBody.lastChild);
   setBody.scrollTop = top;
 }
 function openSettings() {
