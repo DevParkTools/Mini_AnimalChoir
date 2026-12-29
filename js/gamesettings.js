@@ -9,6 +9,7 @@ DPSettings.setup({
     setRow('sound', 'range', '전체 소리', choirSet, 'master', { key: 'master' }),
     setRow('sound', 'range', '배경음', choirSet, 'bgm', { key: 'bgm' }),
     setRow('sound', 'range', '효과음', choirSet, 'sfx', { key: 'sfx', done: () => SFX.ui() }),
+    setFlag('screen', '특수 효과', () => GFX, 'on', { hint: '꺼지면 화면이 단순해지고 배터리를 아낍니다' }),
     setRow('screen', 'range', '화면 흔들림', choirSet, 'shake', { step: .1 }),
     setRow('screen', 'range', '효과 양', choirSet, 'particles', { step: .1 }),
     setFlag('screen', '그림자', choirSet, 'shadow', { key: 'shadow', when: () => Q().shadow > 0 }),

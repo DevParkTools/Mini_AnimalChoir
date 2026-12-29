@@ -61,7 +61,6 @@ function updateTheme(dt) {
   curTheme.b.lerp(tgtTheme.b, k);
   curTheme.floor.lerp(tgtTheme.floor, k);
   curTheme.amb.lerp(tgtTheme.amb, k);
-  scene.background.copy(curTheme.bg);
   scene.fog.color.copy(curTheme.bg);
   floorMat.color.copy(curTheme.floor);
   hemi.color.copy(curTheme.amb);

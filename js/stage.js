@@ -109,32 +109,8 @@ stageBase.position.y = 0.05;
 stageBase.receiveShadow = true;
 stage.add(stageBase);
 const curtainTex = canvasTex(1024, 400, (g, w, h) => {
-  const gr = g.createLinearGradient(0, 0, 0, h);
-  gr.addColorStop(0, '#4fb4e6');
-  gr.addColorStop(1, '#fff0bd');
-  g.fillStyle = gr;
-  g.fillRect(0, 0, w, h);
-  g.fillStyle = '#fff7d0';
-  g.beginPath();
-  g.arc(w * 0.76, h * 0.3, 42, 0, 7);
-  g.fill();
-  g.fillStyle = '#ffffffd9';
-  for (const [x, y, s] of [[120, 90, 1], [330, 60, 0.7], [640, 110, 0.8], [920, 70, 0.9]]) {
-    for (const [dx, dy, rr] of [[-34, 6, 20], [0, -6, 30], [34, 6, 22]]) {
-      g.beginPath();
-      g.arc(x + dx * s, y + dy * s, rr * s, 0, 7);
-      g.fill();
-    }
-  }
-  const hill = (c, y, a, f) => {
-    g.fillStyle = c;
-    g.beginPath();
-    g.moveTo(0, h);
-    for (let x = 0; x <= w; x += 8) g.lineTo(x, y + Math.sin(x * f) * a);
-    g.lineTo(w, h);
-    g.fill();
-  };
-  hill('#8fce62', h * 0.72, 18, 0.011);
+  g.clearRect(0, 0, w, h);
+  g.translate(0, 27);
   g.fillStyle = '#c8402e';
   g.fillRect(400, 190, 210, 140);
   g.beginPath();
@@ -154,9 +130,8 @@ const curtainTex = canvasTex(1024, 400, (g, w, h) => {
   g.moveTo(384, 196);
   g.lineTo(626, 196);
   g.stroke();
-  hill('#6cb544', h * 0.82, 10, 0.017);
 });
-const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(46, 18), new THREE.MeshBasicMaterial({ map: curtainTex, fog: false, color: 0xffffff }));
+const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(46, 18), new THREE.MeshBasicMaterial({ map: curtainTex, transparent: true, depthWrite: false, fog: false, color: 0xffffff }));
 backdrop.position.set(0, 7, -37);
 scene.add(backdrop);
 const beamGeo = new THREE.ConeGeometry(2.2, 22, 14, 1, true);
