@@ -225,7 +225,7 @@ textarea{width:100%;height:calc(var(--u)*30)}
 #scr-title #btn-quick{background:#e8452c;color:#fff;box-shadow:0 calc(var(--u)*1) 0 #8a2212}#scr-title #btn-quick::before{color:#e8452c}.donkey{overflow:visible}#scr-title [class*=chip],#scr-title [class*=chip] *{color:#3b2415;opacity:1}
 #scr-title .btn:not(.sec){font-size:calc(var(--u)*6.4)}
 .screen:not(.clear):not(#scr-title) .panel{background:rgba(74,38,16,.86)}
-@media (orientation:landscape){#scr-title{display:none}#scr-title.on{display:grid!important;grid-template-columns:1fr 1fr;grid-auto-rows:auto;align-content:center;justify-items:center;column-gap:4vw}#scr-title>*{grid-column:2}#scr-title .stagebox{grid-column:1;grid-row:1/8;width:min(46vw,88dvh)}#scr-title h1.logo{font-size:min(6.4vw,13dvh)}}
+@media (orientation:landscape){#scr-title{display:none}#scr-title.on{display:grid!important;--u:clamp(3px,min(.52vw,.9dvh),5.5px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto;align-content:safe center;overflow-y:auto;justify-items:center;column-gap:4vw}#scr-title>*{grid-column:2}#scr-title .stagebox{grid-column:1;grid-row:1/8;width:min(46vw,88dvh)}#scr-title h1.logo{font-size:min(6.4vw,13dvh)}}
 </style>
 </head>
 <body>
