@@ -45,7 +45,6 @@ function applyAll() {
   layoutPads();
   applyLaneColors();
   applyLang();
-  updFps();
 }
 
 const modalEl = $('#modal');
@@ -96,7 +95,6 @@ function replaceSave(clean) {
   saveNow();
   applyAll();
   applyAnimalState();
-  renderSettings();
   renderTitleStat();
 }
 function exportSave() {

@@ -55,7 +55,6 @@ function setPhoto(on) {
   if (on) {
     layoutSafe();
     buildPhotoTb();
-    if (settingsOpen) closeSettings();
   } else {
     c.remove('safe');
     setSlow(false);

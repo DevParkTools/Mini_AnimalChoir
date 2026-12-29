@@ -1,5 +1,5 @@
 'use strict';
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: window.devicePixelRatio < 1.5, powerPreference: 'high-performance', alpha: false });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', alpha: false });
 renderer.setClearColor(0x4fa9d8, 1);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x241a4d);
@@ -19,11 +19,12 @@ function detectQuality() {
   return 'high';
 }
 G.autoQ = detectQuality();
-const qName = () => (SET.quality === 'auto' ? G.autoQ : SET.quality);
+const QORDER = ['high', 'medium', 'low'];
+const qName = () => QORDER[Math.min(2, QORDER.indexOf(G.autoQ) + fxTier())];
 const Q = () => CONFIG.quality[qName()] || CONFIG.quality.medium;
 
 function applyRes() {
-  const pr = clamp(Math.min(window.devicePixelRatio || 1, CONFIG.render.prMax, Q().pr) * SET.res * G.autoScale, CONFIG.render.prMin, CONFIG.render.prMax);
+  const pr = DPQuality.ratio;
   renderer.setPixelRatio(pr);
   renderer.setSize(G.w, G.h, false);
   G.pr = pr;

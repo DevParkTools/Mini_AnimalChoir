@@ -84,7 +84,6 @@ function calibTap(ts) {
     saveSoon();
     endCalib();
     toast(t('calibDone').replace('{v}', SET.offset));
-    renderSettings();
   }
 }
 $('#btn-calib-tap').addEventListener('pointerdown', (e) => {

@@ -20,7 +20,6 @@ function toggleFs() {
 const ACTIONS = {
   calib: startCalib,
   photo: () => {
-    closeSettings();
     setPhoto(true);
   },
   export: exportSave,
@@ -78,10 +77,6 @@ G.onEsc = () => {
     endCalib();
     return true;
   }
-  if (settingsOpen) {
-    closeSettings();
-    return true;
-  }
   if (G.photo) {
     setPhoto(false);
     return true;
@@ -92,63 +87,16 @@ on('lang', () => {
   if (G.photo) buildPhotoTb();
 });
 
-const AD = CONFIG.adapt;
 let wStart = now();
 let wFrames = 0;
-let lowN = 0;
-let highN = 0;
 let fpsNow = 60;
-let lastFpsShow = 0;
-const bootAt = now();
-const QORDER = ['high', 'medium', 'low'];
-function adapt() {
-  if (document.hidden || now() - bootAt < AD.warmupMs) return;
-  if (G.state === 'pause' || G.state === 'fail' || G.state === 'resume') return;
-  const target = SET.fps === 30 ? AD.target30 : AD.target60;
-  if (fpsNow < target * AD.lowFps) {
-    lowN++;
-    highN = 0;
-  } else if (fpsNow >= target * AD.highFps) {
-    highN++;
-    lowN = 0;
-  } else {
-    lowN = 0;
-    highN = 0;
-  }
-  if (lowN >= 2) {
-    lowN = 0;
-    if (G.autoScale > AD.autoMin + 0.001) {
-      G.autoScale = Math.max(AD.autoMin, G.autoScale - AD.step);
-      applyRes();
-    } else if (SET.quality === 'auto') {
-      const i = QORDER.indexOf(G.autoQ);
-      if (i >= 0 && i < QORDER.length - 1) {
-        G.autoQ = QORDER[i + 1];
-        G.autoScale = 0.85;
-        applyGraphics();
-        applyRes();
-      }
-    }
-  }
-  if (highN >= AD.promoteWindows && G.autoScale < 1) {
-    highN = 0;
-    G.autoScale = Math.min(1, G.autoScale + AD.upStep);
-    applyRes();
-  }
-}
 frameFns.push(() => {
   wFrames++;
   const n = now();
-  if (n - wStart >= AD.windowMs) {
-    fpsNow = (wFrames * 1000) / (n - wStart);
-    wStart = n;
-    wFrames = 0;
-    adapt();
-  }
-  if (SET.showFps && n - lastFpsShow > AD.fpsShowMs) {
-    lastFpsShow = n;
-    fpsEl.textContent = fpsNow.toFixed(0) + ' fps · ' + qName() + ' · x' + (G.pr || 1).toFixed(2);
-  }
+  if (n - wStart < 1000) return;
+  fpsNow = (wFrames * 1000) / (n - wStart);
+  wStart = n;
+  wFrames = 0;
 });
 frameFns.push(() => {
   if (G.state === 'play') {
@@ -194,7 +142,6 @@ $('#btn-err-restart').addEventListener('click', () => {
   if (G.photo) setPhoto(false);
   closeModal();
   endCalib();
-  G.rebind = null;
   lastFrame = now();
   running = true;
   go('title');
@@ -244,8 +191,6 @@ if (new URLSearchParams(location.search).get('debug') === '1') {
     pre.textContent = 'fps ' + fpsNow.toFixed(0) + ' calls ' + r.render.calls + ' tris ' + r.render.triangles + '\ngeo ' + r.memory.geometries + ' tex ' + r.memory.textures + ' pr ' + (G.pr || 1).toFixed(2) + '\nq ' + qName() + ' god ' + G.god + ' st ' + G.state;
   });
 }
-applyAll();
-renderSettings();
 
 Object.assign(I.ko, {
   quickBtn: '▶ 1분 맛보기',

@@ -57,7 +57,7 @@ function frameBody() {
   updateParticles(dt * G.slow);
   updateCamera(dt);
   refreshHud();
-  renderer.render(scene, camera);
+  if (G.state !== 'title' || G.photo || G.frames < 4) renderer.render(scene, camera);
   if (G.frames === 2) {
     const b = $('#boot');
     if (b) b.remove();

@@ -61,11 +61,6 @@ for (const p of padEls) {
 }
 window.addEventListener('keydown', (e) => {
   if (e.repeat) return;
-  if (G.rebind) {
-    e.preventDefault();
-    G.rebind(e);
-    return;
-  }
   unlockAudioOnce();
   if (e.code === 'Escape') {
     if (G.onEsc && G.onEsc()) return;
