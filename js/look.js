@@ -1,7 +1,6 @@
 'use strict';
 const Look = (() => {
   const skyFx = GFX.sky(renderer, scene);
-  const blur = GFX.radial(renderer);
   scene.background = null;
   skyFx.bake({ top: '#3f9fdc', bottom: '#fff0bd', sunColor: '#ffdf9a', sun: [0.3, 0.5, -1], cover: 0.52 });
   skyFx.turn(0);
@@ -13,7 +12,7 @@ const Look = (() => {
   sideMat.fog = false;
   hills.position.set(0, 0, -70);
   scene.add(hills);
-  let fever = false, turn = 0;
+  let turn = 0;
   const mix = (a, b) => 1 + (Math.min(1.6, a / Math.max(b, 0.05)) - 1) * 0.55;
   return {
     step(dt) {
@@ -22,10 +21,6 @@ const Look = (() => {
       skyFx.turn(turn);
       tint.setRGB(mix(bg.r, base.r), mix(bg.g, base.g), mix(bg.b, base.b));
       flare.mesh.visible = lv < 2;
-      if (G.feverOn && !fever) blur.kick(1);
-      fever = G.feverOn;
-      blur.step(dt);
-    },
-    post() { if (SET.shake) blur.full(blur.k, 0.5, 0.6); }
+    }
   };
 })();

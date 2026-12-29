@@ -60,7 +60,6 @@ function frameBody() {
   if (G.state !== 'title' || G.photo || G.frames < 4) {
     Look.step(dt);
     renderer.render(scene, camera);
-    Look.post();
   }
   if (G.frames === 2) {
     const b = $('#boot');

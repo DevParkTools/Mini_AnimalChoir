@@ -116,7 +116,7 @@ function updateScene(dt, tm) {
 }
 function updateCamera(dt) {
   G.shake = Math.max(0, G.shake - dt * CONFIG.render.shakeDecay);
-  const s = G.shake * SET.shake;
+  const s = G.shake * SET.shake * 0.35;
   camera.position.set(camBase.x + (Math.random() - 0.5) * s * 0.5, camBase.y + (Math.random() - 0.5) * s * 0.4, camBase.z);
   camera.lookAt(camLook);
 }
